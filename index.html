@@ -1,0 +1,1680 @@
+<!--
+==========================================================================
+   _____ __            ___         __  ___            ___
+  / ___// /___  ______/ (_)___    /  |/  /___  ____ _/ (_)
+  \__ \/ __/ / / / __  / / __ \  / /|_/ / __ \/ __ `/ / /
+ ___/ / /_/ /_/ / /_/ / / /_/ / / /  / / /_/ / /_/ / / /
+/____/\__/\__,_/\__,_/_/\____/ /_/  /_/\____/\__, /_/_/
+                                            /____/
+  Engineered by Studio Mogli — https://studiomogli.com
+  Project: OA Transfer & Tours · Tulum, Quintana Roo, México
+==========================================================================
+-->
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Studio Mogli" />
+  <meta name="generator" content="Studio Mogli" />
+  <meta name="theme-color" content="#111615" />
+
+  <title>OA Transfer &amp; Tours | Traslados Privados y Tours en Tulum</title>
+  <meta name="description" content="Traslados privados 5.0 estrellas en Tulum y Riviera Maya con Óscar Daniel Alcalá Cano y Ángel Gómez. Aeropuerto Cancún (CUN), Aeropuerto Tulum (TQO), Tren Maya, ruinas mayas y cenotes en sedanes privados con A/C." />
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="OA Transfer &amp; Tours | Traslados Privados y Tours en Tulum" />
+  <meta property="og:description" content="5.0 ★ (16 reseñas en Google). Traslados privados desde CUN, TQO y Tren Maya, más tours privados a ruinas y cenotes con Óscar y Ángel." />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:locale:alternate" content="en_US" />
+
+  <!-- Typography: Playfair Display + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            jungle: {
+              DEFAULT: '#111615',
+              light: '#192220',
+              mid: '#1F2A28'
+            },
+            limestone: '#F7F5F0',
+            surface: '#FFFFFF',
+            hairline: '#E5E0D5',
+            turquoise: {
+              DEFAULT: '#0D9488',
+              dark: '#0F766E',
+              soft: '#CCFBF1'
+            },
+            sandgold: {
+              DEFAULT: '#D97706',
+              soft: '#FEF3C7'
+            },
+            reviewGold: '#F5B301',
+            whatsapp: {
+              DEFAULT: '#16A34A',
+              hover: '#15803D'
+            },
+            heart: '#E11D48'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          },
+          boxShadow: {
+            card: '0 10px 28px -12px rgba(17, 22, 21, 0.08)',
+            luxury: '0 24px 60px -18px rgba(17, 22, 21, 0.28)',
+            sheet: '0 28px 70px -16px rgba(17, 22, 21, 0.42)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Media touch-callout & drag protection */
+    .media-protected,
+    .media-protected img {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Rich deep jungle-to-turquoise fallback gradient behind hero image */
+    .hero-fallback-gradient {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(13, 148, 136, 0.34), transparent 52%),
+        radial-gradient(circle at 14% 84%, rgba(217, 119, 6, 0.16), transparent 46%),
+        linear-gradient(160deg, #111615 0%, #152320 55%, #0E1514 100%);
+    }
+
+    .hero-overlay-scrim {
+      background: linear-gradient(180deg, rgba(17, 22, 21, 0.78) 0%, rgba(17, 22, 21, 0.90) 100%);
+    }
+
+    /* Subtle live pulse */
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .animate-live-dot {
+      animation: livePulse 2s infinite;
+    }
+
+    /* Root-Level Portal Backdrop (z-index: 900) */
+    #sm-overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(17, 22, 21, 0.68);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    #sm-overlay-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    /* Root-Level Portal Picker Sheets (z-index: 1000 — Mobile Bottom Sheet < 768px) */
+    .sm-portal-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1000;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-top-left-radius: 1.5rem;
+      border-top-right-radius: 1.5rem;
+      padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+      transform: translateY(105%);
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, visibility 0.2s ease;
+      will-change: transform, opacity;
+    }
+
+    .sm-portal-sheet.is-open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    /* Desktop Centered Modal (>= 768px) */
+    @media (min-width: 768px) {
+      .sm-portal-sheet {
+        top: 50%;
+        left: 50%;
+        right: auto;
+        bottom: auto;
+        width: calc(100% - 2rem);
+        max-width: 460px;
+        max-height: 88vh;
+        border-radius: 1.125rem;
+        padding-bottom: 1.5rem;
+        transform: translate(-50%, -46%) scale(0.96);
+      }
+
+      .sm-portal-sheet.is-open {
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    /* Active trigger state */
+    .picker-trigger[aria-expanded="true"] {
+      border-color: #0D9488;
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+    }
+
+    .picker-trigger[aria-expanded="true"] .picker-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Sticky mobile bar safe-area padding */
+    .sticky-safe {
+      padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    }
+  </style>
+</head>
+
+<body class="bg-limestone text-jungle font-sans antialiased selection:bg-turquoise/25 selection:text-jungle overflow-x-hidden">
+  <!-- ======================================================================
+       1. Sticky Top Bar (z-40)
+       ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-jungle/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-[68px] sm:h-[76px] flex items-center justify-between gap-2 sm:gap-4">
+      <a href="#top" class="flex items-center gap-2.5 sm:gap-3 min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-turquoise rounded-lg">
+        <!-- Circular OA Logo with Crisp Monogram Fallback -->
+        <div class="media-protected relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border border-turquoise/50 bg-jungle-light flex items-center justify-center shrink-0" data-media-guard>
+          <img src="logo.png" alt="OA Transfer &amp; Tours" draggable="false" onerror="StudioMogli.showFallback(this)" class="w-full h-full object-cover pointer-events-none" />
+          <div class="sm-img-fallback hidden absolute inset-0 items-center justify-center bg-gradient-to-br from-turquoise to-jungle text-white font-serif font-bold text-sm tracking-wider" aria-hidden="true">OA</div>
+        </div>
+        <div class="flex flex-col leading-none min-w-0">
+          <span class="font-serif text-white text-[17px] sm:text-[19px] font-semibold tracking-tight truncate group-hover:text-turquoise-soft transition-colors">OA Transfer &amp; Tours</span>
+          <span class="font-mono text-[10px] text-turquoise uppercase tracking-[0.16em] mt-1 truncate">Tulum · Riviera Maya</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-xs font-semibold uppercase tracking-[0.12em] text-white/75" aria-label="Primary navigation">
+        <a href="#transfers" data-i18n="nav_transfers" class="hover:text-turquoise-soft transition-colors">Aeropuertos</a>
+        <a href="#tours" data-i18n="nav_tours" class="hover:text-turquoise-soft transition-colors">Ruinas y Cenotes</a>
+        <a href="#fleet" data-i18n="nav_fleet" class="hover:text-turquoise-soft transition-colors">Flota</a>
+        <a href="#reviews" data-i18n="nav_reviews" class="hover:text-turquoise-soft transition-colors">Reseñas (5.0★)</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Bold ES | EN Switcher -->
+        <div class="inline-flex items-center bg-white/10 border border-white/15 rounded-full p-[3px]" role="group" aria-label="Language switcher">
+          <button type="button" id="btn-lang-es" onclick="StudioMogli.setLanguage('es', true)" aria-pressed="true" class="px-2.5 sm:px-3 py-1.5 rounded-full font-mono text-[11px] font-bold tracking-wider transition-colors bg-turquoise text-white">ES</button>
+          <button type="button" id="btn-lang-en" onclick="StudioMogli.setLanguage('en', true)" aria-pressed="false" class="px-2.5 sm:px-3 py-1.5 rounded-full font-mono text-[11px] font-bold tracking-wider transition-colors text-white/75 hover:text-white">EN</button>
+        </div>
+
+        <!-- Compact WhatsApp CTA -->
+        <a href="https://wa.me/5219843148078" data-wa-type="general" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="inline-flex items-center justify-center gap-1.5 bg-whatsapp hover:bg-whatsapp-hover active:scale-[0.98] text-white text-xs font-bold px-3 sm:px-4 py-2.5 rounded-full shadow-lg shadow-whatsapp/25 transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.02c0 1.766.461 3.49 1.337 5.008L2 22l5.106-1.339a9.975 9.975 0 0 0 4.925 1.298h.004c5.524 0 10.018-4.494 10.018-10.02C22.053 6.494 17.555 2 12.031 2zm5.847 14.234c-.246.693-1.44 1.326-1.984 1.409-.506.077-1.158.109-1.869-.117-.431-.137-.986-.32-1.693-.625-2.976-1.285-4.92-4.293-5.069-4.492-.148-.199-1.21-1.61-1.21-3.071 0-1.461.766-2.18 1.038-2.478.272-.298.594-.373.792-.373.198 0 .396.002.57.011.183.009.429-.07.671.512.247.595.841 2.056.915 2.205.074.149.124.323.025.521-.099.198-.149.323-.297.496-.149.174-.313.389-.446.521-.148.148-.303.309-.13.607.173.298.771 1.273 1.655 2.062 1.137 1.014 2.096 1.328 2.393 1.477.297.149.47.124.644-.074.173-.198.743-.868.941-1.166.198-.298.396-.248.668-.149.272.099 1.732.817 2.03.966.297.149.495.223.569.347.074.124.074.719-.172 1.412z"/>
+          </svg>
+          <span class="hidden sm:inline" data-i18n="nav_whatsapp">WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       2. Hero Section + Floating Quick-Quote Card (relative z-10 pb-12 lg:pb-20)
+       ====================================================================== -->
+  <section id="top" class="relative z-10 hero-fallback-gradient pt-9 pb-12 sm:pt-14 lg:pt-16 lg:pb-20">
+    <!-- Protected Atmospheric Tulum Backdrop -->
+    <div class="media-protected absolute inset-0 overflow-hidden pointer-events-none z-0" data-media-guard aria-hidden="true">
+      <img src="hero-tulum.jpg" alt="" draggable="false" onerror="this.style.display='none'" class="w-full h-full object-cover object-center opacity-55 pointer-events-none" />
+      <div class="hero-overlay-scrim absolute inset-0 pointer-events-none"></div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-11 items-center">
+      <!-- Editorial Copy -->
+      <div class="lg:col-span-7">
+        <a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x8f4fd72bed7512c7:0xbaca08aa65fbda76?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-white/10 hover:bg-white/15 border border-turquoise/45 backdrop-blur-md rounded-full px-4 py-2 mb-5 transition">
+          <span class="text-reviewGold text-sm tracking-tight" aria-hidden="true">★★★★★</span>
+          <span class="font-mono text-white text-xs font-semibold tracking-wide" data-i18n="hero_trust_pill">5.0 ★ · 16 Reseñas en Google ↗</span>
+        </a>
+
+        <h1 class="font-serif text-white text-[33px] sm:text-[46px] lg:text-[52px] font-semibold leading-[1.12] tracking-tight mb-4" data-i18n="hero_headline">
+          Traslados Privados y Tours en <span class="italic text-turquoise-soft font-normal">Tulum y Riviera Maya.</span>
+        </h1>
+
+        <p class="text-white/85 text-[15px] sm:text-[17px] leading-relaxed max-w-xl mb-6" data-i18n="hero_subheadline">
+          Viaja sin estrés desde el Aeropuerto de Cancún (<span class="font-mono text-turquoise-soft">CUN</span>), Aeropuerto de Tulum (<span class="font-mono text-turquoise-soft">TQO</span>) o Tren Maya en sedanes privados impecables con A/C, atendido directamente por <strong class="text-white font-semibold">Óscar y Ángel</strong>.
+        </p>
+
+        <div class="flex flex-wrap gap-x-5 gap-y-2.5 text-white/80 text-[13px] font-medium">
+          <span class="inline-flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-turquoise shrink-0"></span>
+            <span data-i18n="hero_perk_1">Recibimiento con Letrero en Terminal</span>
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-sandgold shrink-0"></span>
+            <span data-i18n="hero_perk_2">Sedanes Privados con A/C (1–4 Pax)</span>
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-turquoise shrink-0"></span>
+            <span data-i18n="hero_perk_3">Ruinas Mayas y Cenotes a Tu Ritmo</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Floating Quick-Quote Card -->
+      <div class="lg:col-span-5">
+        <div class="bg-surface rounded-[20px] p-5 sm:p-7 border border-hairline shadow-luxury">
+          <div class="flex items-start justify-between gap-3 pb-4 mb-4 border-b border-hairline">
+            <div>
+              <p class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-turquoise" data-i18n="quote_eyebrow">COTIZACIÓN DIRECTA</p>
+              <h2 class="font-serif text-[22px] font-semibold text-jungle mt-0.5" data-i18n="quote_title">Planea Tu Traslado o Tour</h2>
+            </div>
+            <span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold text-whatsapp bg-whatsapp/10 px-2.5 py-1.5 rounded-full shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-whatsapp animate-live-dot"></span>
+              <span data-i18n="quote_online">DIRECTO</span>
+            </span>
+          </div>
+
+          <form id="quick-quote-form" class="flex flex-col gap-4">
+            <!-- Field 1: Route / Service Picker -->
+            <div>
+              <span id="label-route" class="block font-mono text-[11px] font-bold uppercase tracking-[0.11em] text-jungle/70 mb-1.5" data-i18n="quote_route_label">Servicio / Ruta</span>
+              <button
+                type="button"
+                id="trigger-route"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="sm-route-sheet"
+                aria-labelledby="label-route trigger-route"
+                onclick="StudioMogli.openPicker('route')"
+                class="picker-trigger w-full flex items-center justify-between gap-2.5 bg-limestone hover:bg-surface border border-hairline hover:border-turquoise rounded-[14px] px-3.5 py-3.5 text-left transition"
+              >
+                <span class="flex items-center gap-2.5 min-w-0 flex-1">
+                  <span id="route-display-code" class="bg-jungle text-turquoise-soft font-mono text-[10px] font-bold tracking-wider px-2 py-0.5 rounded-md shrink-0">TQO</span>
+                  <span id="route-display-text" class="text-sm font-semibold text-jungle truncate">Aeropuerto de Tulum (TQO) ↔ Tulum</span>
+                </span>
+                <svg class="picker-chevron w-4 h-4 text-turquoise shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Field 2: Passengers Picker -->
+            <div>
+              <span id="label-pax" class="block font-mono text-[11px] font-bold uppercase tracking-[0.11em] text-jungle/70 mb-1.5" data-i18n="quote_pax_label">Pasajeros (Sedán Privado)</span>
+              <button
+                type="button"
+                id="trigger-pax"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="sm-pax-sheet"
+                aria-labelledby="label-pax trigger-pax"
+                onclick="StudioMogli.openPicker('pax')"
+                class="picker-trigger w-full flex items-center justify-between gap-2.5 bg-limestone hover:bg-surface border border-hairline hover:border-turquoise rounded-[14px] px-3.5 py-3.5 text-left transition"
+              >
+                <span class="flex items-center gap-2.5 min-w-0 flex-1">
+                  <span id="pax-display-badge" class="bg-jungle text-turquoise-soft font-mono text-[10px] font-bold tracking-wider px-2 py-0.5 rounded-md shrink-0">2 PAX</span>
+                  <span id="pax-display-text" class="text-sm font-semibold text-jungle truncate">2 Pasajeros</span>
+                </span>
+                <svg class="picker-chevron w-4 h-4 text-turquoise shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Field 3: Custom Localized Mini Calendar -->
+            <div>
+              <span id="label-date" class="block font-mono text-[11px] font-bold uppercase tracking-[0.11em] text-jungle/70 mb-1.5" data-i18n="quote_date_label">Fecha (Opcional)</span>
+              <button
+                type="button"
+                id="trigger-date"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="sm-date-sheet"
+                aria-labelledby="label-date trigger-date"
+                onclick="StudioMogli.openPicker('date')"
+                class="picker-trigger w-full flex items-center justify-between gap-2.5 bg-limestone hover:bg-surface border border-hairline hover:border-turquoise rounded-[14px] px-3.5 py-3.5 text-left transition"
+              >
+                <span id="date-display-text" class="text-sm font-medium text-jungle/60 truncate">Elegir fecha</span>
+                <svg class="w-4 h-4 text-turquoise shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Primary Emerald WhatsApp CTA -->
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2.5 bg-whatsapp hover:bg-whatsapp-hover active:scale-[0.99] text-white text-[15px] font-bold py-3.5 px-5 rounded-[14px] shadow-lg shadow-whatsapp/30 transition mt-1">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.02c0 1.766.461 3.49 1.337 5.008L2 22l5.106-1.339a9.975 9.975 0 0 0 4.925 1.298h.004c5.524 0 10.018-4.494 10.018-10.02C22.053 6.494 17.555 2 12.031 2zm5.847 14.234c-.246.693-1.44 1.326-1.984 1.409-.506.077-1.158.109-1.869-.117-.431-.137-.986-.32-1.693-.625-2.976-1.285-4.92-4.293-5.069-4.492-.148-.199-1.21-1.61-1.21-3.071 0-1.461.766-2.18 1.038-2.478.272-.298.594-.373.792-.373.198 0 .396.002.57.011.183.009.429-.07.671.512.247.595.841 2.056.915 2.205.074.149.124.323.025.521-.099.198-.149.323-.297.496-.149.174-.313.389-.446.521-.148.148-.303.309-.13.607.173.298.771 1.273 1.655 2.062 1.137 1.014 2.096 1.328 2.393 1.477.297.149.47.124.644-.074.173-.198.743-.868.941-1.166.198-.298.396-.248.668-.149.272.099 1.732.817 2.03.966.297.149.495.223.569.347.074.124.074.719-.172 1.412z"/>
+              </svg>
+              <span data-i18n="quote_cta">Cotizar por WhatsApp</span>
+            </button>
+
+            <p class="text-center text-xs text-jungle/60 -mt-0.5" data-i18n="quote_note">Directo con Óscar y Ángel · Sin intermediarios ni cargos ocultos</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       3. 4-Pillar Trust Strip (relative z-20 mt-0 pt-6 lg:-mt-10 lg:pt-0)
+       ====================================================================== -->
+  <section class="relative z-20 mt-0 pt-6 pb-8 lg:-mt-10 lg:pt-0 lg:pb-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        <div class="bg-surface border border-hairline rounded-[18px] p-4 sm:p-5 shadow-card flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-jungle text-turquoise-soft flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5zm6-10.125a1.875 1.875 0 11-3.75 0 1.875 1.875 0 013.75 0zm1.294 6.336a6.721 6.721 0 01-3.17.789 6.721 6.721 0 01-3.168-.789 3.376 3.376 0 016.338 0z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-jungle leading-snug" data-i18n="trust_1_title">Meet &amp; Greet en Terminal</h3>
+            <p class="text-xs text-jungle/70 mt-1 leading-relaxed" data-i18n="trust_1_desc">Contacto por WhatsApp antes de aterrizar y letrero con tu nombre.</p>
+          </div>
+        </div>
+
+        <div class="bg-surface border border-hairline rounded-[18px] p-4 sm:p-5 shadow-card flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-turquoise/12 text-turquoise flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-jungle leading-snug" data-i18n="trust_2_title">2 Sedanes Impecables con A/C</h3>
+            <p class="text-xs text-jungle/70 mt-1 leading-relaxed" data-i18n="trust_2_desc">Comodidad privada para 1–4 pasajeros con equipaje.</p>
+          </div>
+        </div>
+
+        <div class="bg-surface border border-hairline rounded-[18px] p-4 sm:p-5 shadow-card flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-sandgold-soft text-sandgold flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-jungle leading-snug" data-i18n="trust_3_title">Directo con Óscar y Ángel</h3>
+            <p class="text-xs text-jungle/70 mt-1 leading-relaxed" data-i18n="trust_3_desc">100% servicio privado — sin camionetas compartidas ni esperas.</p>
+          </div>
+        </div>
+
+        <a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x8f4fd72bed7512c7:0xbaca08aa65fbda76?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank" rel="noopener noreferrer" class="bg-surface border border-hairline hover:border-turquoise hover:-translate-y-0.5 rounded-[18px] p-4 sm:p-5 shadow-card flex items-start gap-3.5 transition">
+          <div class="w-10 h-10 rounded-xl bg-reviewGold/15 text-reviewGold flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-jungle leading-snug" data-i18n="trust_4_title">5.0 ★ Verificado en Google</h3>
+            <p class="text-xs text-jungle/70 mt-1 leading-relaxed" data-i18n="trust_4_desc">16 reseñas perfectas por puntualidad y trato personalizado.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       4. Airport & Tren Maya Transfers (3 Cards)
+       ====================================================================== -->
+  <section id="transfers" class="py-12 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <p class="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-turquoise" data-i18n="transfers_eyebrow">AEROPUERTOS Y TREN MAYA</p>
+        <h2 class="font-serif text-[30px] sm:text-[38px] font-semibold text-jungle leading-tight mt-2" data-i18n="transfers_title">Llegadas Sin Estrés a Tulum</h2>
+        <p class="text-[15px] text-jungle/70 mt-3 leading-relaxed" data-i18n="transfers_subtitle">
+          Evita filas, taxis improvisados y traslados compartidos. Te esperamos puntuales a tu llegada en sedán privado con aire acondicionado.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: Cancún (CUN) -->
+        <article class="bg-surface border border-hairline hover:border-turquoise hover:-translate-y-0.5 rounded-[20px] p-6 shadow-card flex flex-col justify-between transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="bg-jungle text-turquoise-soft font-mono text-[11px] font-bold tracking-[0.14em] px-3 py-1 rounded-full">CUN ↔ TULUM</span>
+              <span class="font-mono text-xs font-semibold text-jungle/75 bg-limestone border border-hairline px-3 py-1 rounded-full" data-i18n="cun_time">~1h 45m</span>
+            </div>
+            <h3 class="font-serif text-[22px] font-semibold text-jungle leading-snug" data-i18n="cun_title">Aeropuerto de Cancún (CUN)</h3>
+            <p class="text-sm text-jungle/70 mt-2.5 leading-relaxed" data-i18n="cun_desc">
+              Traslado privado puerta a puerta desde tu terminal en Cancún hasta tu hotel o villa en Tulum y Riviera Maya, con ayuda de equipaje.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-hairline">
+              <span class="text-xs font-semibold text-jungle/85 bg-limestone px-2.5 py-1.5 rounded-lg" data-i18n="tag_meet">✓ Meet &amp; Greet</span>
+              <span class="text-xs font-semibold text-jungle/85 bg-limestone px-2.5 py-1.5 rounded-lg" data-i18n="tag_ac">✓ Sedán A/C</span>
+              <span class="text-xs font-semibold text-jungle/85 bg-limestone px-2.5 py-1.5 rounded-lg" data-i18n="tag_direct">✓ Viaje Directo</span>
+            </div>
+          </div>
+          <a href="https://wa.me/5219843148078" data-wa-type="route" data-wa-key="cun" target="_blank" rel="noopener noreferrer" class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover active:scale-[0.99] text-white text-sm font-semibold py-3.5 px-4 rounded-[14px] transition">
+            <span data-i18n="route_cta">Cotizar por WhatsApp</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <!-- Card 2: Tulum (TQO) Featured -->
+        <article class="relative bg-surface border-2 border-turquoise hover:-translate-y-0.5 rounded-[20px] p-6 shadow-luxury flex flex-col justify-between transition">
+          <span class="absolute -top-3 right-5 bg-turquoise text-white font-mono text-[10px] font-bold uppercase tracking-[0.14em] px-3 py-1 rounded-full" data-i18n="tqo_badge">Aeropuerto Local</span>
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="bg-jungle text-turquoise-soft font-mono text-[11px] font-bold tracking-[0.14em] px-3 py-1 rounded-full">TQO ↔ TULUM</span>
+              <span class="font-mono text-xs font-semibold text-jungle/75 bg-limestone border border-hairline px-3 py-1 rounded-full" data-i18n="tqo_time">~40–50 min</span>
+            </div>
+            <h3 class="font-serif text-[22px] font-semibold text-jungle leading-snug" data-i18n="tqo_title">Aeropuerto de Tulum (TQO)</h3>
+            <p class="text-sm text-jungle/70 mt-2.5 leading-relaxed" data-i18n="tqo_desc">
+              Recogida directa y puntual en el Aeropuerto Internacional Felipe Carrillo Puerto hacia Zona Hotelera, Aldea Zama o Tulum Centro.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-hairline">
+              <span class="text-xs font-semibold text-jungle/85 bg-limestone px-2.5 py-1.5 rounded-lg" data-i18n="tag_meet">✓ Meet &amp; Greet</span>
+              <span class="text-xs font-semibold text-jungle/85 bg-limestone px-2.5 py-1.5 rounded-lg" data-i18n="tag_ac">✓ Sedán A/C</span>
+              <span class="text-xs font-semibold text-jungle/85 bg-limestone px-2.5 py-1.5 rounded-lg" data-i18n="tag_direct">✓ Viaje Directo</span>
+            </div>
+          </div>
+          <a href="https://wa.me/5219843148078" data-wa-type="route" data-wa-key="tqo" target="_blank" rel="noopener noreferrer" class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover active:scale-[0.99] text-white text-sm font-semibold py-3.5 px-4 rounded-[14px] transition">
+            <span data-i18n="route_cta">Cotizar por WhatsApp</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <!-- Card 3: Tren Maya Tulum -->
+        <article class="bg-surface border border-hairline hover:border-turquoise hover:-translate-y-0.5 rounded-[20px] p-6 shadow-card flex flex-col justify-between transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="bg-jungle text-sandgold-soft font-mono text-[11px] font-bold tracking-[0.14em] px-3 py-1 rounded-full">TREN MAYA</span>
+              <span class="font-mono text-xs font-semibold text-jungle/75 bg-limestone border border-hairline px-3 py-1 rounded-full" data-i18n="tren_time">Estación Tulum</span>
+            </div>
+            <h3 class="font-serif text-[22px] font-semibold text-jungle leading-snug" data-i18n="tren_title">Estación Tren Maya Tulum</h3>
+            <p class="text-sm text-jungle/70 mt-2.5 leading-relaxed" data-i18n="tren_desc">
+              Conexión privada puntual desde y hacia la Estación Tren Maya Tulum, coordinada por WhatsApp para que nunca esperes bajo el sol.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-hairline">
+              <span class="text-xs font-semibold text-jungle/85 bg-limestone px-2.5 py-1.5 rounded-lg" data-i18n="tag_meet">✓ Meet &amp; Greet</span>
+              <span class="text-xs font-semibold text-jungle/85 bg-limestone px-2.5 py-1.5 rounded-lg" data-i18n="tag_ac">✓ Sedán A/C</span>
+              <span class="text-xs font-semibold text-jungle/85 bg-limestone px-2.5 py-1.5 rounded-lg" data-i18n="tag_direct">✓ Viaje Directo</span>
+            </div>
+          </div>
+          <a href="https://wa.me/5219843148078" data-wa-type="route" data-wa-key="tren" target="_blank" rel="noopener noreferrer" class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover active:scale-[0.99] text-white text-sm font-semibold py-3.5 px-4 rounded-[14px] transition">
+            <span data-i18n="route_cta">Cotizar por WhatsApp</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       5. Private Mayan Ruins, Cenotes & Peninsula Tours
+       ====================================================================== -->
+  <section id="tours" class="py-14 sm:py-20 bg-surface border-y border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <p class="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-turquoise" data-i18n="tours_eyebrow">EXCURSIONES Y DESTINOS PRIVADOS</p>
+        <h2 class="font-serif text-[30px] sm:text-[38px] font-semibold text-jungle leading-tight mt-2" data-i18n="tours_title">Ruinas Mayas, Cenotes y Península de Yucatán</h2>
+        <p class="text-[15px] text-jungle/70 mt-3 leading-relaxed" data-i18n="tours_subtitle">
+          Explora a tu propio ritmo en sedán privado con chofer dedicado—sin prisas ni autobuses turísticos llenos.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Tour Card 1: Ruins & Cenotes -->
+        <article class="bg-limestone border border-hairline rounded-[20px] overflow-hidden shadow-card flex flex-col justify-between">
+          <div>
+            <div class="media-protected relative aspect-[16/10] bg-jungle-light overflow-hidden" data-media-guard>
+              <img src="tour-ruins.jpg" alt="Ruinas Mayas y Cenotes Privados" draggable="false" onerror="StudioMogli.showFallback(this)" class="w-full h-full object-cover object-center pointer-events-none" />
+              <div class="sm-img-fallback hidden absolute inset-0 flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-jungle to-turquoise-dark text-white" aria-hidden="true">
+                <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-turquoise-soft">MAYAN HERITAGE</span>
+                <span class="font-serif text-xl mt-1">Tulum · Cobá · Chichén Itzá</span>
+              </div>
+              <span class="absolute top-3 left-3 bg-jungle/85 backdrop-blur-sm text-turquoise-soft font-mono text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full" data-i18n="tour1_badge">TOUR PRIVADO</span>
+            </div>
+            <div class="p-6 pb-0">
+              <h3 class="font-serif text-[23px] font-semibold text-jungle" data-i18n="tour1_title">Ruinas Mayas y Cenotes</h3>
+              <p class="text-sm text-jungle/75 mt-2 leading-relaxed" data-i18n="tour1_desc">
+                Recorridos privados a la Zona Arqueológica de Tulum, cenotes de agua cristalina, Cobá y Chichén Itzá con horario flexible y parada a tu gusto.
+              </p>
+            </div>
+          </div>
+          <div class="p-6 pt-5">
+            <a href="https://wa.me/5219843148078" data-wa-type="route" data-wa-key="tours" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-white text-sm font-semibold py-3.5 px-4 rounded-[14px] transition">
+              <span data-i18n="tour_cta">Cotizar Tour por WhatsApp</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Tour Card 2: Crystal Cenotes & Peninsula Day Trips -->
+        <article class="bg-limestone border border-hairline rounded-[20px] overflow-hidden shadow-card flex flex-col justify-between">
+          <div>
+            <div class="media-protected relative aspect-[16/10] bg-jungle-light overflow-hidden" data-media-guard>
+              <img src="tour-cenote.jpg" alt="Cenotes de Tulum y Península de Yucatán" draggable="false" onerror="StudioMogli.showFallback(this)" class="w-full h-full object-cover object-center pointer-events-none" />
+              <div class="sm-img-fallback hidden absolute inset-0 flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-turquoise-dark to-jungle text-white" aria-hidden="true">
+                <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-turquoise-soft">RIVIERA MAYA</span>
+                <span class="font-serif text-xl mt-1">Cenotes · Akumal · El Cuyo · Mérida</span>
+              </div>
+              <span class="absolute top-3 left-3 bg-jungle/85 backdrop-blur-sm text-sandgold-soft font-mono text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full" data-i18n="tour2_badge">PUNTO A PUNTO</span>
+            </div>
+            <div class="p-6 pb-0">
+              <h3 class="font-serif text-[23px] font-semibold text-jungle" data-i18n="tour2_title">Viajes Privados por la Península</h3>
+              <p class="text-sm text-jungle/75 mt-2 leading-relaxed" data-i18n="tour2_desc">
+                Traslados de larga distancia y excursiones privadas por toda la Riviera Maya y Yucatán en sedán climatizado con chofer de confianza.
+              </p>
+            </div>
+          </div>
+          <div class="p-6 pt-5">
+            <a href="https://wa.me/5219843148078" data-wa-type="route" data-wa-key="intercity" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-white text-sm font-semibold py-3.5 px-4 rounded-[14px] transition">
+              <span data-i18n="intercity_cta">Cotizar Viaje Privado</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Quick-Tap Intercity Destination Chips -->
+      <div class="mt-8 bg-limestone border border-hairline rounded-[20px] p-5 sm:p-6">
+        <p class="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-turquoise mb-3" data-i18n="chips_title">TOCA UN DESTINO PARA COTIZAR POR WHATSAPP</p>
+        <div class="flex flex-wrap gap-2.5">
+          <a href="https://wa.me/5219843148078" data-wa-type="dest" data-wa-dest="Playa del Carmen" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-surface border border-hairline hover:border-turquoise hover:-translate-y-0.5 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold text-jungle transition">
+            <span class="w-1.5 h-1.5 rounded-full bg-turquoise"></span>Playa del Carmen
+          </a>
+          <a href="https://wa.me/5219843148078" data-wa-type="dest" data-wa-dest="Akumal" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-surface border border-hairline hover:border-turquoise hover:-translate-y-0.5 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold text-jungle transition">
+            <span class="w-1.5 h-1.5 rounded-full bg-turquoise"></span>Akumal
+          </a>
+          <a href="https://wa.me/5219843148078" data-wa-type="dest" data-wa-dest="Cancún" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-surface border border-hairline hover:border-turquoise hover:-translate-y-0.5 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold text-jungle transition">
+            <span class="w-1.5 h-1.5 rounded-full bg-turquoise"></span>Cancún
+          </a>
+          <a href="https://wa.me/5219843148078" data-wa-type="dest" data-wa-dest="El Cuyo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-surface border border-hairline hover:border-turquoise hover:-translate-y-0.5 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold text-jungle transition">
+            <span class="w-1.5 h-1.5 rounded-full bg-sandgold"></span>El Cuyo
+          </a>
+          <a href="https://wa.me/5219843148078" data-wa-type="dest" data-wa-dest="Mérida" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-surface border border-hairline hover:border-turquoise hover:-translate-y-0.5 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold text-jungle transition">
+            <span class="w-1.5 h-1.5 rounded-full bg-sandgold"></span>Mérida
+          </a>
+          <a href="https://wa.me/5219843148078" data-wa-type="dest" data-wa-dest="Chetumal" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-surface border border-hairline hover:border-turquoise hover:-translate-y-0.5 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold text-jungle transition">
+            <span class="w-1.5 h-1.5 rounded-full bg-sandgold"></span>Chetumal
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       6. Fleet & Real Airport Meet-and-Greet Showcase
+       ====================================================================== -->
+  <section id="fleet" class="py-14 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <p class="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-turquoise" data-i18n="fleet_eyebrow">NUESTRA FLOTA Y RECIBIMIENTO</p>
+        <h2 class="font-serif text-[30px] sm:text-[38px] font-semibold text-jungle leading-tight mt-2" data-i18n="fleet_title">2 Sedanes Privados y Meet &amp; Greet Personal</h2>
+        <p class="text-[15px] text-jungle/70 mt-3 leading-relaxed" data-i18n="fleet_subtitle">
+          Vehículos limpios, climatizados y mantenidos al detalle, operados directamente por Óscar Daniel Alcalá Cano y Ángel Gómez.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Sedan 1 -->
+        <article class="bg-surface border border-hairline rounded-[20px] overflow-hidden shadow-card flex flex-col justify-between">
+          <div>
+            <div class="media-protected relative aspect-[16/10] bg-limestone overflow-hidden" data-media-guard>
+              <img src="sedan-airport.jpg" alt="Sedán Privado OA Transfer en Aeropuerto de Tulum" draggable="false" onerror="StudioMogli.showFallback(this)" class="w-full h-full object-cover object-center pointer-events-none" />
+              <div class="sm-img-fallback hidden absolute inset-0 flex-col items-center justify-center p-5 text-center bg-jungle text-white" aria-hidden="true">
+                <span class="font-mono text-xs font-bold text-turquoise-soft">SEDÁN PRIVADO 01</span>
+                <span class="text-xs text-white/70 mt-1">1–4 Pasajeros · A/C Frío</span>
+              </div>
+              <span class="absolute top-3 left-3 bg-jungle text-white font-mono text-[10px] font-bold px-2.5 py-1 rounded-full">1–4 PAX</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-xl font-semibold text-jungle" data-i18n="sedan1_title">Sedán Privado Aeropuerto</h3>
+              <p class="text-xs sm:text-sm text-jungle/70 mt-1.5 leading-relaxed" data-i18n="sedan1_desc">
+                Ideal para parejas, viajeros solos o familias pequeñas con maletas desde CUN y TQO.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <a href="https://wa.me/5219843148078" data-wa-type="fleet" data-wa-key="sedan1" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-white text-xs font-bold py-3 px-4 rounded-[12px] transition" data-i18n="fleet_cta">
+              Reservar Sedán →
+            </a>
+          </div>
+        </article>
+
+        <!-- Sedan 2 -->
+        <article class="bg-surface border border-hairline rounded-[20px] overflow-hidden shadow-card flex flex-col justify-between">
+          <div>
+            <div class="media-protected relative aspect-[16/10] bg-limestone overflow-hidden" data-media-guard>
+              <img src="sedan-hotel.jpg" alt="Sedán Privado para Tours y Península" draggable="false" onerror="StudioMogli.showFallback(this)" class="w-full h-full object-cover object-center pointer-events-none" />
+              <div class="sm-img-fallback hidden absolute inset-0 flex-col items-center justify-center p-5 text-center bg-jungle text-white" aria-hidden="true">
+                <span class="font-mono text-xs font-bold text-turquoise-soft">SEDÁN PRIVADO 02</span>
+                <span class="text-xs text-white/70 mt-1">Tours y Viajes Largos · A/C</span>
+              </div>
+              <span class="absolute top-3 left-3 bg-jungle text-white font-mono text-[10px] font-bold px-2.5 py-1 rounded-full">1–4 PAX</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-xl font-semibold text-jungle" data-i18n="sedan2_title">Sedán Ejecutivo Tours</h3>
+              <p class="text-xs sm:text-sm text-jungle/70 mt-1.5 leading-relaxed" data-i18n="sedan2_desc">
+                Confort silencioso y aire acondicionado impecable para viajes largos a Mérida, El Cuyo o ruinas.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <a href="https://wa.me/5219843148078" data-wa-type="fleet" data-wa-key="sedan2" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-white text-xs font-bold py-3 px-4 rounded-[12px] transition" data-i18n="fleet_cta">
+              Reservar Sedán →
+            </a>
+          </div>
+        </article>
+
+        <!-- Real Airport Meet & Greet Card -->
+        <article class="bg-jungle text-white border border-turquoise/40 rounded-[20px] overflow-hidden shadow-luxury flex flex-col justify-between">
+          <div>
+            <div class="media-protected relative aspect-[16/10] bg-jungle-light overflow-hidden" data-media-guard>
+              <img src="meet-greet.jpg" alt="Recibimiento personalizado con letrero en el Aeropuerto de Tulum" draggable="false" onerror="StudioMogli.showFallback(this)" class="w-full h-full object-cover object-center pointer-events-none" />
+              <div class="sm-img-fallback hidden absolute inset-0 flex-col items-center justify-center p-5 text-center bg-gradient-to-br from-turquoise-dark to-jungle text-white" aria-hidden="true">
+                <span class="font-mono text-xs font-bold text-turquoise-soft">WELCOME TO TULUM</span>
+                <span class="text-xs text-white/80 mt-1">Recibimiento con Letrero en Terminal</span>
+              </div>
+              <span class="absolute top-3 left-3 bg-turquoise text-white font-mono text-[10px] font-bold px-2.5 py-1 rounded-full" data-i18n="mg_badge">MEET &amp; GREET</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-xl font-semibold text-white" data-i18n="mg_title">Te Esperamos con Tu Nombre</h3>
+              <p class="text-xs sm:text-sm text-white/75 mt-1.5 leading-relaxed" data-i18n="mg_desc">
+                Te escribimos por WhatsApp horas antes de aterrizar, te recibimos con letrero personalizado y te ayudamos con tu equipaje.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <a href="https://wa.me/5219843148078" data-wa-type="general" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-white text-xs font-bold py-3 px-4 rounded-[12px] transition" data-i18n="mg_cta">
+              Coordinar Llegada por WhatsApp →
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       7. Verified 5.0★ Guest Highlights
+       ====================================================================== -->
+  <section id="reviews" class="py-14 sm:py-20 bg-surface border-y border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
+        <div>
+          <div class="inline-flex items-center gap-2">
+            <span class="text-reviewGold text-sm tracking-tight" aria-hidden="true">★★★★★</span>
+            <span class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-turquoise" data-i18n="reviews_eyebrow">5.0 ★ EN 16 RESEÑAS DE GOOGLE</span>
+          </div>
+          <h2 class="font-serif text-[30px] sm:text-[38px] font-semibold text-jungle leading-tight mt-2" data-i18n="reviews_title">Lo Que Dicen Nuestros Viajeros</h2>
+        </div>
+        <a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x8f4fd72bed7512c7:0xbaca08aa65fbda76?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank" rel="noopener noreferrer" class="font-mono text-xs font-bold uppercase tracking-wider text-turquoise hover:text-jungle transition-colors" data-i18n="reviews_top_link">
+          Ver perfil en Google Maps ↗
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="bg-limestone border border-hairline rounded-[20px] p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-reviewGold text-sm" aria-label="5 stars">★★★★★</span>
+              <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-turquoise bg-turquoise/10 px-2.5 py-1 rounded-full" data-i18n="rev1_tag">Meet &amp; Greet</span>
+            </div>
+            <blockquote class="font-serif text-[17px] leading-relaxed text-jungle" data-i18n="rev1_text">
+              "Óscar nos escribió horas antes de aterrizar, nos esperó justo en el punto acordado con un letrero con nuestro nombre y nos ayudó con todas las maletas hasta el sedán."
+            </blockquote>
+          </div>
+          <p class="mt-5 pt-4 border-t border-hairline font-mono text-[11px] font-semibold text-jungle/65" data-i18n="rev_google_label">Reseña Verificada en Google</p>
+        </article>
+
+        <article class="bg-limestone border border-hairline rounded-[20px] p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-reviewGold text-sm" aria-label="5 stars">★★★★★</span>
+              <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-turquoise bg-turquoise/10 px-2.5 py-1 rounded-full" data-i18n="rev2_tag">Viajes Largos</span>
+            </div>
+            <blockquote class="font-serif text-[17px] leading-relaxed text-jungle" data-i18n="rev2_text">
+              "Sedán impecable y súper cómodo con aire acondicionado frío en todo el recorrido por Yucatán. Manejo muy seguro y puntualidad absoluta de principio a fin."
+            </blockquote>
+          </div>
+          <p class="mt-5 pt-4 border-t border-hairline font-mono text-[11px] font-semibold text-jungle/65" data-i18n="rev_google_label">Reseña Verificada en Google</p>
+        </article>
+
+        <article class="bg-limestone border border-hairline rounded-[20px] p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-reviewGold text-sm" aria-label="5 stars">★★★★★</span>
+              <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-sandgold bg-sandgold-soft px-2.5 py-1 rounded-full" data-i18n="rev3_tag">Varios Trayectos</span>
+            </div>
+            <blockquote class="font-serif text-[17px] leading-relaxed text-jungle" data-i18n="rev3_text">
+              "Reservamos varios trayectos de nuestro viaje por México con Óscar y Ángel. Comunicación rapidísima por WhatsApp, trato súper amable y 100% recomendados."
+            </blockquote>
+          </div>
+          <p class="mt-5 pt-4 border-t border-hairline font-mono text-[11px] font-semibold text-jungle/65" data-i18n="rev_google_label">Reseña Verificada en Google</p>
+        </article>
+      </div>
+
+      <div class="mt-9 text-center">
+        <a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x8f4fd72bed7512c7:0xbaca08aa65fbda76?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 bg-jungle hover:bg-jungle-light hover:-translate-y-0.5 text-white text-sm font-semibold px-7 py-4 rounded-[14px] shadow-luxury transition">
+          <span class="text-reviewGold" aria-hidden="true">★★★★★</span>
+          <span data-i18n="reviews_all_cta">Ver las 16 reseñas en Google ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       8. Hours, Tulum Base & Studio Mogli Footer (pb-28 lg:pb-12)
+       ====================================================================== -->
+  <footer class="bg-jungle text-white pt-14 pb-28 lg:pt-16 lg:pb-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-9 pb-10 border-b border-white/10">
+        <!-- Brand & Contact -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="media-protected relative w-11 h-11 rounded-full overflow-hidden border border-turquoise/50 bg-jungle-light flex items-center justify-center shrink-0" data-media-guard>
+              <img src="logo.png" alt="OA Transfer &amp; Tours" draggable="false" onerror="StudioMogli.showFallback(this)" class="w-full h-full object-cover pointer-events-none" />
+              <div class="sm-img-fallback hidden absolute inset-0 items-center justify-center bg-gradient-to-br from-turquoise to-jungle text-white font-serif font-bold text-sm" aria-hidden="true">OA</div>
+            </div>
+            <div>
+              <p class="font-serif text-xl font-semibold text-white">OA Transfer &amp; Tours</p>
+              <p class="font-mono text-[11px] text-turquoise uppercase tracking-[0.16em]" data-i18n="footer_team">Óscar Daniel Alcalá Cano &amp; Ángel Gómez</p>
+            </div>
+          </div>
+
+          <p class="text-sm text-white/75 leading-relaxed max-w-md" data-i18n="footer_about">
+            Traslados privados de aeropuerto, Estación Tren Maya, ruinas mayas y cenotes en sedanes climatizados por toda la Riviera Maya y Península de Yucatán.
+          </p>
+
+          <div class="space-y-2 text-sm text-white/85 pt-1">
+            <p class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-turquoise shrink-0"></span>
+              <span>Tulum, Quintana Roo — Riviera Maya, México</span>
+            </p>
+            <p class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-whatsapp shrink-0"></span>
+              <a href="tel:+529843148078" class="font-mono font-semibold hover:text-turquoise-soft transition-colors">+52 984 314 8078</a>
+            </p>
+          </div>
+
+          <div class="pt-2">
+            <a href="https://wa.me/5219843148078" data-wa-type="general" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-[14px] transition" data-i18n="footer_cta">
+              Escribir a Óscar por WhatsApp →
+            </a>
+          </div>
+        </div>
+
+        <!-- Operating Hours -->
+        <div class="lg:col-span-6">
+          <div class="bg-jungle-light border border-white/10 rounded-[20px] p-5 sm:p-6">
+            <p class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-turquoise mb-4" data-i18n="hours_title">HORARIO DE ATENCIÓN</p>
+            <div class="space-y-2.5 text-sm">
+              <div class="flex items-center justify-between gap-3 text-white/85 pb-2.5 border-b border-white/10">
+                <span data-i18n="hours_regular">Lun – Jue y Sáb – Dom</span>
+                <span class="font-mono font-semibold text-white">5:00 AM – 7:00 PM</span>
+              </div>
+              <div class="flex items-center justify-between gap-3 text-white/85 pb-2.5 border-b border-white/10">
+                <span data-i18n="hours_fri">Viernes</span>
+                <span class="font-mono font-semibold text-white">5:00 AM – 5:00 PM</span>
+              </div>
+            </div>
+            <p class="mt-4 text-xs text-turquoise-soft font-medium leading-relaxed" data-i18n="hours_note">
+              ✓ Recogidas con reserva previa disponibles para llegadas y salidas de vuelos.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright & Studio Mogli Credit -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3.5 text-xs text-white/60 text-center sm:text-left">
+        <p>© <span id="year"></span> OA Transfer &amp; Tours. <span data-i18n="footer_rights">Todos los derechos reservados.</span></p>
+
+        <a href="https://studiomogli.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-turquoise/60 text-white/80 hover:text-white transition">
+          <span data-i18n="credit_prefix">Hecho con</span>
+          <svg class="w-3.5 h-3.5 text-heart fill-current shrink-0" viewBox="0 0 24 24" role="img" aria-label="heart">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span data-i18n="credit_by">por</span>
+          <span class="font-mono font-bold text-turquoise-soft tracking-wide">Studio Mogli</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       9. Sticky Mobile Bottom Bar (lg:hidden, z-45)
+       ====================================================================== -->
+  <div class="lg:hidden fixed inset-x-0 bottom-0 z-[45] bg-jungle/95 backdrop-blur-md border-t border-white/15 px-4 pt-2.5 sticky-safe shadow-[0_-10px_28px_rgba(0,0,0,0.24)]">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-3">
+      <a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x8f4fd72bed7512c7:0xbaca08aa65fbda76?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank" rel="noopener noreferrer" class="flex flex-col shrink-0 leading-tight">
+        <span class="font-mono text-white text-sm font-bold inline-flex items-center gap-1">5.0 <span class="text-reviewGold">★</span> · Tulum</span>
+        <span class="text-[11px] text-white/70" data-i18n="sticky_sub">Óscar &amp; Ángel</span>
+      </a>
+
+      <a href="https://wa.me/5219843148078" data-wa-type="general" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover active:scale-[0.98] text-white text-xs sm:text-sm font-bold py-3 px-4 rounded-xl shadow-lg shadow-whatsapp/30 transition">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.02c0 1.766.461 3.49 1.337 5.008L2 22l5.106-1.339a9.975 9.975 0 0 0 4.925 1.298h.004c5.524 0 10.018-4.494 10.018-10.02C22.053 6.494 17.555 2 12.031 2zm5.847 14.234c-.246.693-1.44 1.326-1.984 1.409-.506.077-1.158.109-1.869-.117-.431-.137-.986-.32-1.693-.625-2.976-1.285-4.92-4.293-5.069-4.492-.148-.199-1.21-1.61-1.21-3.071 0-1.461.766-2.18 1.038-2.478.272-.298.594-.373.792-.373.198 0 .396.002.57.011.183.009.429-.07.671.512.247.595.841 2.056.915 2.205.074.149.124.323.025.521-.099.198-.149.323-.297.496-.149.174-.313.389-.446.521-.148.148-.303.309-.13.607.173.298.771 1.273 1.655 2.062 1.137 1.014 2.096 1.328 2.393 1.477.297.149.47.124.644-.074.173-.198.743-.868.941-1.166.198-.298.396-.248.668-.149.272.099 1.732.817 2.03.966.297.149.495.223.569.347.074.124.074.719-.172 1.412z"/>
+        </svg>
+        <span data-i18n="sticky_cta">Cotizar por WhatsApp</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       ROOT-LEVEL PORTAL OVERLAYS (Direct Children of <body> — z-900 / z-1000)
+       ====================================================================== -->
+  <div id="sm-overlay-backdrop" aria-hidden="true"></div>
+
+  <!-- Route / Service Picker Portal Sheet -->
+  <div id="sm-route-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title-route" class="sm-portal-sheet bg-surface border-t md:border border-hairline shadow-sheet p-5 md:p-6">
+    <div class="w-10 h-1 rounded-full bg-hairline mx-auto mb-4 md:hidden"></div>
+    <div class="flex items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-hairline">
+      <div>
+        <p class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-turquoise" data-i18n="sheet_eyebrow">OA TRANSFER &amp; TOURS</p>
+        <h3 id="sheet-title-route" class="font-serif text-xl font-semibold text-jungle mt-0.5" data-i18n="quote_route_label">Servicio / Ruta</h3>
+      </div>
+      <button type="button" onclick="StudioMogli.closeAllPickers()" aria-label="Close" class="w-9 h-9 rounded-full bg-limestone hover:bg-hairline text-jungle inline-flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="route-options" role="listbox" class="flex flex-col gap-2"></div>
+  </div>
+
+  <!-- Passengers Picker Portal Sheet -->
+  <div id="sm-pax-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title-pax" class="sm-portal-sheet bg-surface border-t md:border border-hairline shadow-sheet p-5 md:p-6">
+    <div class="w-10 h-1 rounded-full bg-hairline mx-auto mb-4 md:hidden"></div>
+    <div class="flex items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-hairline">
+      <div>
+        <p class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-turquoise" data-i18n="sheet_eyebrow">OA TRANSFER &amp; TOURS</p>
+        <h3 id="sheet-title-pax" class="font-serif text-xl font-semibold text-jungle mt-0.5" data-i18n="quote_pax_label">Pasajeros (Sedán Privado)</h3>
+      </div>
+      <button type="button" onclick="StudioMogli.closeAllPickers()" aria-label="Close" class="w-9 h-9 rounded-full bg-limestone hover:bg-hairline text-jungle inline-flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="pax-options" role="listbox" class="flex flex-col gap-2"></div>
+  </div>
+
+  <!-- Calendar Picker Portal Sheet -->
+  <div id="sm-date-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title-date" class="sm-portal-sheet bg-surface border-t md:border border-hairline shadow-sheet p-5 md:p-6">
+    <div class="w-10 h-1 rounded-full bg-hairline mx-auto mb-4 md:hidden"></div>
+    <div class="flex items-center justify-between gap-3 pb-3.5 mb-4 border-b border-hairline">
+      <div>
+        <p class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-turquoise" data-i18n="sheet_eyebrow">OA TRANSFER &amp; TOURS</p>
+        <h3 id="sheet-title-date" class="font-serif text-xl font-semibold text-jungle mt-0.5" data-i18n="quote_date_label">Fecha (Opcional)</h3>
+      </div>
+      <button type="button" onclick="StudioMogli.closeAllPickers()" aria-label="Close" class="w-9 h-9 rounded-full bg-limestone hover:bg-hairline text-jungle inline-flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="flex items-center justify-between mb-3.5">
+      <button type="button" id="cal-prev" onclick="StudioMogli.changeCalendarMonth(-1)" aria-label="Previous month" class="w-9 h-9 rounded-lg bg-limestone border border-hairline hover:border-turquoise disabled:opacity-35 disabled:cursor-not-allowed inline-flex items-center justify-center text-jungle transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+      </button>
+      <span id="cal-month-label" class="font-mono text-sm font-bold uppercase tracking-wider text-jungle"></span>
+      <button type="button" id="cal-next" onclick="StudioMogli.changeCalendarMonth(1)" aria-label="Next month" class="w-9 h-9 rounded-lg bg-limestone border border-hairline hover:border-turquoise inline-flex items-center justify-center text-jungle transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+      </button>
+    </div>
+
+    <div id="cal-weekdays" class="grid grid-cols-7 gap-1.5 mb-2"></div>
+    <div id="cal-days" class="grid grid-cols-7 gap-1.5"></div>
+
+    <div class="flex items-center justify-between gap-3 mt-4 pt-3.5 border-t border-hairline">
+      <button type="button" onclick="StudioMogli.clearSelectedDate()" data-i18n="cal_clear" class="font-mono text-xs font-semibold uppercase tracking-wider text-jungle/60 hover:text-jungle px-3 py-2 rounded-lg transition">Borrar</button>
+      <button type="button" onclick="StudioMogli.selectTodayDate()" data-i18n="cal_today" class="font-mono text-xs font-bold uppercase tracking-wider text-white bg-turquoise hover:bg-turquoise-dark px-4 py-2 rounded-lg transition">Hoy</button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Studio Mogli Core Application Runtime
+       ====================================================================== -->
+  <script>
+    window.StudioMogli = (function () {
+      'use strict';
+
+      try {
+        console.log(
+          '%c STUDIO MOGLI %c Engineered for OA Transfer & Tours — https://studiomogli.com ',
+          'background:#111615;color:#CCFBF1;font-weight:700;padding:4px 8px;border-radius:4px 0 0 4px;',
+          'background:#F7F5F0;color:#111615;padding:4px 8px;border:1px solid #E5E0D5;border-radius:0 4px 4px 0;'
+        );
+      } catch (_) {}
+
+      const WHATSAPP_BASE = 'https://wa.me/5219843148078';
+      const STORAGE_KEY = 'oa_tulum_lang';
+
+      let currentLang = 'es';
+      let activePicker = null;
+      let selectedRoute = 'tqo';
+      let selectedPax = '2';
+      let selectedDate = null;
+
+      const todayLocal = (function () {
+        const now = new Date();
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      })();
+      let calViewYear = todayLocal.getFullYear();
+      let calViewMonth = todayLocal.getMonth();
+
+      const ROUTE_OPTIONS = [
+        {
+          id: 'cun',
+          code: 'CUN',
+          es: { label: 'Aeropuerto de Cancún (CUN) ↔ Tulum', meta: '~1h 45m · Recibimiento con letrero' },
+          en: { label: 'Cancún Airport (CUN) ↔ Tulum', meta: '~1h 45m · Name-sign Meet & Greet' }
+        },
+        {
+          id: 'tqo',
+          code: 'TQO',
+          es: { label: 'Aeropuerto de Tulum (TQO) ↔ Tulum', meta: '~40–50 min · Felipe Carrillo Puerto' },
+          en: { label: 'Tulum Airport (TQO) ↔ Tulum', meta: '~40–50 min · Felipe Carrillo Puerto' }
+        },
+        {
+          id: 'tren',
+          code: 'TREN',
+          es: { label: 'Estación Tren Maya Tulum', meta: 'Conexión privada puntual' },
+          en: { label: 'Tren Maya Station Tulum', meta: 'Punctual private connection' }
+        },
+        {
+          id: 'tours',
+          code: 'TOUR',
+          es: { label: 'Tour Privado Ruinas y Cenotes', meta: 'Tulum, Cenotes, Cobá y Chichén Itzá' },
+          en: { label: 'Private Ruins & Cenotes Tour', meta: 'Tulum Ruins, Cenotes, Cobá & Chichén Itzá' }
+        },
+        {
+          id: 'intercity',
+          code: 'MAYA',
+          es: { label: 'Traslado Interciudad / Península', meta: 'Playa del Carmen, Akumal, Mérida, El Cuyo, Chetumal' },
+          en: { label: 'Intercity / Peninsula Transfer', meta: 'Playa del Carmen, Akumal, Mérida, El Cuyo, Chetumal' }
+        }
+      ];
+
+      const PAX_OPTIONS = [
+        { id: '1', badge: '1 PAX', es: { label: '1 Pasajero', meta: 'Sedán privado con A/C + equipaje' }, en: { label: '1 Passenger', meta: 'Private A/C sedan + luggage' } },
+        { id: '2', badge: '2 PAX', es: { label: '2 Pasajeros', meta: 'Sedán privado con A/C + equipaje' }, en: { label: '2 Passengers', meta: 'Private A/C sedan + luggage' } },
+        { id: '3', badge: '3 PAX', es: { label: '3 Pasajeros', meta: 'Sedán privado con A/C + equipaje' }, en: { label: '3 Passengers', meta: 'Private A/C sedan + luggage' } },
+        { id: '4', badge: '4 PAX', es: { label: '4 Pasajeros (Máx. por sedán)', meta: 'Capacidad máxima por sedán privado' }, en: { label: '4 Passengers (Max per private sedan)', meta: 'Maximum capacity per private sedan' } }
+      ];
+
+      const CALENDAR_I18N = {
+        es: {
+          months: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+          shortMonths: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
+          weekdays: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá'],
+          placeholder: 'Elegir fecha'
+        },
+        en: {
+          months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+          shortMonths: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+          weekdays: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+          placeholder: 'Select date'
+        }
+      };
+
+      const I18N = {
+        es: {
+          nav_transfers: 'Aeropuertos',
+          nav_tours: 'Ruinas y Cenotes',
+          nav_fleet: 'Flota',
+          nav_reviews: 'Reseñas (5.0★)',
+          nav_whatsapp: 'WhatsApp',
+
+          hero_trust_pill: '5.0 ★ · 16 Reseñas en Google ↗',
+          hero_headline: 'Traslados Privados y Tours en <span class="italic text-turquoise-soft font-normal">Tulum y Riviera Maya.</span>',
+          hero_subheadline: 'Viaja sin estrés desde el Aeropuerto de Cancún (<span class="font-mono text-turquoise-soft">CUN</span>), Aeropuerto de Tulum (<span class="font-mono text-turquoise-soft">TQO</span>) o Tren Maya en sedanes privados impecables con A/C, atendido directamente por <strong class="text-white font-semibold">Óscar y Ángel</strong>.',
+          hero_perk_1: 'Recibimiento con Letrero en Terminal',
+          hero_perk_2: 'Sedanes Privados con A/C (1–4 Pax)',
+          hero_perk_3: 'Ruinas Mayas y Cenotes a Tu Ritmo',
+
+          quote_eyebrow: 'COTIZACIÓN DIRECTA',
+          quote_title: 'Planea Tu Traslado o Tour',
+          quote_online: 'DIRECTO',
+          quote_route_label: 'Servicio / Ruta',
+          quote_pax_label: 'Pasajeros (Sedán Privado)',
+          quote_date_label: 'Fecha (Opcional)',
+          quote_cta: 'Cotizar por WhatsApp',
+          quote_note: 'Directo con Óscar y Ángel · Sin intermediarios ni cargos ocultos',
+          sheet_eyebrow: 'OA TRANSFER & TOURS',
+          cal_clear: 'Borrar',
+          cal_today: 'Hoy',
+
+          trust_1_title: 'Meet & Greet en Terminal',
+          trust_1_desc: 'Contacto por WhatsApp antes de aterrizar y letrero con tu nombre.',
+          trust_2_title: '2 Sedanes Impecables con A/C',
+          trust_2_desc: 'Comodidad privada para 1–4 pasajeros con equipaje.',
+          trust_3_title: 'Directo con Óscar y Ángel',
+          trust_3_desc: '100% servicio privado — sin camionetas compartidas ni esperas.',
+          trust_4_title: '5.0 ★ Verificado en Google',
+          trust_4_desc: '16 reseñas perfectas por puntualidad y trato personalizado.',
+
+          transfers_eyebrow: 'AEROPUERTOS Y TREN MAYA',
+          transfers_title: 'Llegadas Sin Estrés a Tulum',
+          transfers_subtitle: 'Evita filas, taxis improvisados y traslados compartidos. Te esperamos puntuales a tu llegada en sedán privado con aire acondicionado.',
+          cun_time: '~1h 45m',
+          cun_title: 'Aeropuerto de Cancún (CUN)',
+          cun_desc: 'Traslado privado puerta a puerta desde tu terminal en Cancún hasta tu hotel o villa en Tulum y Riviera Maya, con ayuda de equipaje.',
+          tqo_badge: 'Aeropuerto Local',
+          tqo_time: '~40–50 min',
+          tqo_title: 'Aeropuerto de Tulum (TQO)',
+          tqo_desc: 'Recogida directa y puntual en el Aeropuerto Internacional Felipe Carrillo Puerto hacia Zona Hotelera, Aldea Zama o Tulum Centro.',
+          tren_time: 'Estación Tulum',
+          tren_title: 'Estación Tren Maya Tulum',
+          tren_desc: 'Conexión privada puntual desde y hacia la Estación Tren Maya Tulum, coordinada por WhatsApp para que nunca esperes bajo el sol.',
+          tag_meet: '✓ Meet & Greet',
+          tag_ac: '✓ Sedán A/C',
+          tag_direct: '✓ Viaje Directo',
+          route_cta: 'Cotizar por WhatsApp',
+
+          tours_eyebrow: 'EXCURSIONES Y DESTINOS PRIVADOS',
+          tours_title: 'Ruinas Mayas, Cenotes y Península de Yucatán',
+          tours_subtitle: 'Explora a tu propio ritmo en sedán privado con chofer dedicado—sin prisas ni autobuses turísticos llenos.',
+          tour1_badge: 'TOUR PRIVADO',
+          tour1_title: 'Ruinas Mayas y Cenotes',
+          tour1_desc: 'Recorridos privados a la Zona Arqueológica de Tulum, cenotes de agua cristalina, Cobá y Chichén Itzá con horario flexible y parada a tu gusto.',
+          tour_cta: 'Cotizar Tour por WhatsApp',
+          tour2_badge: 'PUNTO A PUNTO',
+          tour2_title: 'Viajes Privados por la Península',
+          tour2_desc: 'Traslados de larga distancia y excursiones privadas por toda la Riviera Maya y Yucatán en sedán climatizado con chofer de confianza.',
+          intercity_cta: 'Cotizar Viaje Privado',
+          chips_title: 'TOCA UN DESTINO PARA COTIZAR POR WHATSAPP',
+
+          fleet_eyebrow: 'NUESTRA FLOTA Y RECIBIMIENTO',
+          fleet_title: '2 Sedanes Privados y Meet & Greet Personal',
+          fleet_subtitle: 'Vehículos limpios, climatizados y mantenidos al detalle, operados directamente por Óscar Daniel Alcalá Cano y Ángel Gómez.',
+          sedan1_title: 'Sedán Privado Aeropuerto',
+          sedan1_desc: 'Ideal para parejas, viajeros solos o familias pequeñas con maletas desde CUN y TQO.',
+          sedan2_title: 'Sedán Ejecutivo Tours',
+          sedan2_desc: 'Confort silencioso y aire acondicionado impecable para viajes largos a Mérida, El Cuyo o ruinas.',
+          fleet_cta: 'Reservar Sedán →',
+          mg_badge: 'MEET & GREET',
+          mg_title: 'Te Esperamos con Tu Nombre',
+          mg_desc: 'Te escribimos por WhatsApp horas antes de aterrizar, te recibimos con letrero personalizado y te ayudamos con tu equipaje.',
+          mg_cta: 'Coordinar Llegada por WhatsApp →',
+
+          reviews_eyebrow: '5.0 ★ EN 16 RESEÑAS DE GOOGLE',
+          reviews_title: 'Lo Que Dicen Nuestros Viajeros',
+          reviews_top_link: 'Ver perfil en Google Maps ↗',
+          rev1_tag: 'Meet & Greet',
+          rev1_text: '"Óscar nos escribió horas antes de aterrizar, nos esperó justo en el punto acordado con un letrero con nuestro nombre y nos ayudó con todas las maletas hasta el sedán."',
+          rev2_tag: 'Viajes Largos',
+          rev2_text: '"Sedán impecable y súper cómodo con aire acondicionado frío en todo el recorrido por Yucatán. Manejo muy seguro y puntualidad absoluta de principio a fin."',
+          rev3_tag: 'Varios Trayectos',
+          rev3_text: '"Reservamos varios trayectos de nuestro viaje por México con Óscar y Ángel. Comunicación rapidísima por WhatsApp, trato súper amable y 100% recomendados."',
+          rev_google_label: 'Reseña Verificada en Google',
+          reviews_all_cta: 'Ver las 16 reseñas en Google ↗',
+
+          footer_team: 'Óscar Daniel Alcalá Cano & Ángel Gómez',
+          footer_about: 'Traslados privados de aeropuerto, Estación Tren Maya, ruinas mayas y cenotes en sedanes climatizados por toda la Riviera Maya y Península de Yucatán.',
+          footer_cta: 'Escribir a Óscar por WhatsApp →',
+          hours_title: 'HORARIO DE ATENCIÓN',
+          hours_regular: 'Lun – Jue y Sáb – Dom',
+          hours_fri: 'Viernes',
+          hours_note: '✓ Recogidas con reserva previa disponibles para llegadas y salidas de vuelos.',
+          footer_rights: 'Todos los derechos reservados.',
+          credit_prefix: 'Hecho con',
+          credit_by: 'por',
+
+          sticky_sub: 'Óscar & Ángel',
+          sticky_cta: 'Cotizar por WhatsApp'
+        },
+
+        en: {
+          nav_transfers: 'Airports',
+          nav_tours: 'Ruins & Cenotes',
+          nav_fleet: 'Fleet',
+          nav_reviews: 'Reviews (5.0★)',
+          nav_whatsapp: 'WhatsApp',
+
+          hero_trust_pill: '5.0 ★ · 16 Google Reviews ↗',
+          hero_headline: 'Private Transfers &amp; Tours in <span class="italic text-turquoise-soft font-normal">Tulum &amp; Riviera Maya.</span>',
+          hero_subheadline: 'Travel stress-free from Cancún Airport (<span class="font-mono text-turquoise-soft">CUN</span>), Tulum Airport (<span class="font-mono text-turquoise-soft">TQO</span>), or Tren Maya in spotless private A/C sedans—hosted directly by <strong class="text-white font-semibold">Óscar &amp; Ángel</strong>.',
+          hero_perk_1: 'Name-Sign Terminal Meet & Greet',
+          hero_perk_2: 'Spotless A/C Sedans (1–4 Pax)',
+          hero_perk_3: 'Private Mayan Ruins & Cenotes',
+
+          quote_eyebrow: 'DIRECT CONCIERGE QUOTE',
+          quote_title: 'Plan Your Transfer or Tour',
+          quote_online: 'DIRECT',
+          quote_route_label: 'Service / Route',
+          quote_pax_label: 'Passengers (Private Sedan)',
+          quote_date_label: 'Date (Optional)',
+          quote_cta: 'Quote on WhatsApp',
+          quote_note: 'Direct with Óscar & Ángel · Zero middlemen or hidden fees',
+          sheet_eyebrow: 'OA TRANSFER & TOURS',
+          cal_clear: 'Clear',
+          cal_today: 'Today',
+
+          trust_1_title: 'Airport Meet & Greet',
+          trust_1_desc: 'Pre-landing WhatsApp check-in and personal name-sign welcome.',
+          trust_2_title: '2 Spotless A/C Sedans',
+          trust_2_desc: 'Private comfort for 1–4 passengers with luggage.',
+          trust_3_title: 'Direct with Óscar & Ángel',
+          trust_3_desc: '100% private rides — no crowded shared shuttles or delays.',
+          trust_4_title: '5.0 ★ Verified on Google',
+          trust_4_desc: '16 five-star reviews praising punctuality and attentive service.',
+
+          transfers_eyebrow: 'AIRPORTS & TREN MAYA',
+          transfers_title: 'Stress-Free Arrivals to Tulum',
+          transfers_subtitle: 'Skip confusing airport taxi stands and shared vans. We meet you on time at arrivals in a cool, private air-conditioned sedan.',
+          cun_time: '~1h 45m',
+          cun_title: 'Cancún Airport (CUN)',
+          cun_desc: 'Private door-to-door arrivals and departures between Cancún terminals and your Tulum or Riviera Maya hotel with luggage assistance.',
+          tqo_badge: 'Local Airport',
+          tqo_time: '~40–50 min',
+          tqo_title: 'Tulum Airport (TQO)',
+          tqo_desc: 'Direct, punctual pickups from Felipe Carrillo Puerto International Airport straight to Tulum Hotel Zone, Aldea Zama, or Downtown.',
+          tren_time: 'Tulum Station',
+          tren_title: 'Tren Maya Tulum Station',
+          tren_desc: 'Reliable private transfers to and from Tren Maya Tulum Station, coordinated via WhatsApp so your driver is waiting upon arrival.',
+          tag_meet: '✓ Meet & Greet',
+          tag_ac: '✓ A/C Sedan',
+          tag_direct: '✓ Direct Ride',
+          route_cta: 'Quote on WhatsApp',
+
+          tours_eyebrow: 'PRIVATE EXCURSIONS & DESTINATIONS',
+          tours_title: 'Mayan Ruins, Cenotes & Yucatán Peninsula',
+          tours_subtitle: 'Explore at your own pace in a private A/C sedan with a dedicated driver—no rushing on crowded tour buses.',
+          tour1_badge: 'PRIVATE TOUR',
+          tour1_title: 'Mayan Ruins & Cenotes',
+          tour1_desc: 'Customizable private day trips to the Tulum Archaeological Zone, crystal-clear cenotes, Cobá, and Chichén Itzá on your own schedule.',
+          tour_cta: 'Quote Tour on WhatsApp',
+          tour2_badge: 'POINT-TO-POINT',
+          tour2_title: 'Private Peninsula Transfers',
+          tour2_desc: 'Comfortable long-distance rides across the Riviera Maya and Yucatán Peninsula in an immaculate air-conditioned sedan.',
+          intercity_cta: 'Quote Private Transfer',
+          chips_title: 'TAP ANY DESTINATION FOR AN INSTANT WHATSAPP QUOTE',
+
+          fleet_eyebrow: 'OUR FLEET & ARRIVAL EXPERIENCE',
+          fleet_title: '2 Private A/C Sedans & Personal Meet & Greet',
+          fleet_subtitle: 'Clean, comfortable air-conditioned sedans operated directly by Óscar Daniel Alcalá Cano and Ángel Gómez.',
+          sedan1_title: 'Airport Private Sedan',
+          sedan1_desc: 'Ideal for solo travelers, couples, and small groups of 1–4 passengers with luggage from CUN & TQO.',
+          sedan2_title: 'Executive Tour Sedan',
+          sedan2_desc: 'Quiet cabin and cold A/C for comfortable multi-hour drives to Mérida, El Cuyo, or Mayan ruins.',
+          fleet_cta: 'Reserve Sedan →',
+          mg_badge: 'MEET & GREET',
+          mg_title: 'Waiting With Your Name Sign',
+          mg_desc: 'We message you hours before landing, meet you right at the terminal holding your name sign, and help carry your bags.',
+          mg_cta: 'Coordinate Arrival on WhatsApp →',
+
+          reviews_eyebrow: '5.0 ★ ACROSS 16 GOOGLE REVIEWS',
+          reviews_title: 'What Our Travelers Say',
+          reviews_top_link: 'View Google Maps Profile ↗',
+          rev1_tag: 'Meet & Greet',
+          rev1_text: '"Óscar messaged us hours before landing, waited right at the agreed airport spot holding a sign with our name, and helped carry our bags straight to the sedan."',
+          rev2_tag: 'Long Drives',
+          rev2_text: '"Spotless, super comfortable A/C sedan for our multi-hour Yucatán drive. Safe driving, spotless interior, and complete punctuality from start to finish."',
+          rev3_tag: 'Multi-Leg Trips',
+          rev3_text: '"We booked Óscar and Ángel for multiple legs of our Mexico trip. Fast, attentive WhatsApp communication and warm, trustworthy service every single time."',
+          rev_google_label: 'Verified Google Review',
+          reviews_all_cta: 'Read all 16 reviews on Google ↗',
+
+          footer_team: 'Óscar Daniel Alcalá Cano & Ángel Gómez',
+          footer_about: 'Private airport transfers, Tren Maya pickups, Mayan ruins, and cenote tours in spotless A/C sedans across Tulum, Riviera Maya, and Yucatán.',
+          footer_cta: 'Message Óscar on WhatsApp →',
+          hours_title: 'OPERATING HOURS',
+          hours_regular: 'Mon – Thu & Sat – Sun',
+          hours_fri: 'Friday',
+          hours_note: '✓ Pre-booked flight pickups available for early or late arrivals.',
+          footer_rights: 'All rights reserved.',
+          credit_prefix: 'Made with',
+          credit_by: 'by',
+
+          sticky_sub: 'Óscar & Ángel',
+          sticky_cta: 'Quote on WhatsApp'
+        }
+      };
+
+      const WA_TEMPLATES = {
+        general: {
+          es: '¡Hola Óscar! Vi la página de OA Transfer & Tours y me gustaría cotizar un traslado o tour.',
+          en: 'Hi Oscar! I found OA Transfer & Tours online and would like a quote for a private transfer or tour.'
+        },
+        routes: {
+          cun: {
+            es: '¡Hola Óscar! Quisiera cotizar un traslado privado:\n• Ruta: Aeropuerto de Cancún (CUN) ↔ Tulum',
+            en: 'Hi Oscar! I would like a quote for a private airport transfer:\n• Route: Cancún Airport (CUN) ↔ Tulum'
+          },
+          tqo: {
+            es: '¡Hola Óscar! Quisiera cotizar un traslado privado:\n• Ruta: Aeropuerto de Tulum (TQO) ↔ Tulum',
+            en: 'Hi Oscar! I would like a quote for a private airport transfer:\n• Route: Tulum Airport (TQO) ↔ Tulum'
+          },
+          tren: {
+            es: '¡Hola Óscar! Quisiera cotizar un traslado privado desde/hacia la Estación Tren Maya Tulum.',
+            en: 'Hi Oscar! I would like a quote for a private transfer to/from Tren Maya Tulum Station.'
+          },
+          tours: {
+            es: '¡Hola Óscar! Quisiera cotizar un tour privado a Ruinas Mayas y Cenotes (Tulum / Cobá / Chichén Itzá).',
+            en: 'Hi Oscar! I would like a quote for a private Mayan Ruins & Cenotes tour (Tulum / Cobá / Chichén Itzá).'
+          },
+          intercity: {
+            es: '¡Hola Óscar! Quisiera cotizar un traslado privado interciudad por la Riviera Maya / Península de Yucatán.',
+            en: 'Hi Oscar! I would like a quote for a private intercity transfer across the Riviera Maya / Yucatán Peninsula.'
+          }
+        },
+        fleet: {
+          sedan1: {
+            es: '¡Hola Óscar! Quisiera reservar uno de sus sedanes privados con A/C para un traslado de aeropuerto en Tulum.',
+            en: 'Hi Oscar! I would like to reserve one of your private A/C sedans for an airport transfer in Tulum.'
+          },
+          sedan2: {
+            es: '¡Hola Óscar! Quisiera reservar uno de sus sedanes privados con A/C para un tour o viaje por la península.',
+            en: 'Hi Oscar! I would like to reserve one of your private A/C sedans for a tour or peninsula trip.'
+          }
+        }
+      };
+
+      function getStoredLang() {
+        try {
+          const val = window.localStorage.getItem(STORAGE_KEY);
+          return val === 'es' || val === 'en' ? val : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function saveStoredLang(lang) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, lang);
+        } catch (_) {}
+      }
+
+      function formatWhatsAppMessage(enText, esText, lang) {
+        return lang === 'es' ? esText : enText + '\n\n--- [Español]\n' + esText;
+      }
+
+      function buildWaUrl(message) {
+        return WHATSAPP_BASE + '?text=' + encodeURIComponent(message);
+      }
+
+      function updateAllWhatsAppLinks(lang) {
+        document.querySelectorAll('[data-wa-type]').forEach(function (el) {
+          const type = el.getAttribute('data-wa-type');
+          let pair = WA_TEMPLATES.general;
+
+          if (type === 'route') {
+            pair = WA_TEMPLATES.routes[el.getAttribute('data-wa-key')] || WA_TEMPLATES.general;
+          } else if (type === 'fleet') {
+            pair = WA_TEMPLATES.fleet[el.getAttribute('data-wa-key')] || WA_TEMPLATES.general;
+          } else if (type === 'dest') {
+            const dest = el.getAttribute('data-wa-dest') || 'Riviera Maya';
+            pair = {
+              es: '¡Hola Óscar! Quisiera cotizar un traslado privado entre Tulum y ' + dest + '.',
+              en: 'Hi Oscar! I would like a quote for a private transfer between Tulum and ' + dest + '.'
+            };
+          }
+
+          el.setAttribute('href', buildWaUrl(formatWhatsAppMessage(pair.en, pair.es, lang)));
+        });
+      }
+
+      function formatLocalizedDate(dateObj, lang) {
+        const cfg = CALENDAR_I18N[lang];
+        const m = cfg.shortMonths[dateObj.getMonth()];
+        const d = dateObj.getDate();
+        const y = dateObj.getFullYear();
+        return lang === 'es' ? d + ' ' + m + ' ' + y : m + ' ' + d + ', ' + y;
+      }
+
+      function formatLocalKey(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      function renderRoutePicker() {
+        const container = document.getElementById('route-options');
+        const current = ROUTE_OPTIONS.find(function (o) { return o.id === selectedRoute; }) || ROUTE_OPTIONS[0];
+
+        document.getElementById('route-display-code').textContent = current.code;
+        document.getElementById('route-display-text').textContent = current[currentLang].label;
+
+        container.innerHTML = ROUTE_OPTIONS.map(function (opt) {
+          const isSelected = opt.id === selectedRoute;
+          return (
+            '<button type="button" role="option" aria-selected="' + isSelected + '" onclick="StudioMogli.selectRoute(\'' + opt.id + '\')" class="w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-[14px] border text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-turquoise ' + (isSelected ? 'bg-limestone border-turquoise' : 'border-hairline hover:bg-limestone hover:border-turquoise/60') + '">' +
+              '<span class="flex items-center gap-3 min-w-0">' +
+                '<span class="min-w-[48px] text-center px-2 py-1 rounded-lg bg-jungle text-turquoise-soft font-mono text-[10px] font-bold tracking-wider shrink-0">' + opt.code + '</span>' +
+                '<span class="flex flex-col min-w-0">' +
+                  '<span class="text-sm font-semibold text-jungle leading-tight">' + opt[currentLang].label + '</span>' +
+                  '<span class="text-xs text-jungle/60 mt-0.5">' + opt[currentLang].meta + '</span>' +
+                '</span>' +
+              '</span>' +
+              '<span class="w-5 h-5 rounded-full inline-flex items-center justify-center bg-turquoise text-white shrink-0 transition ' + (isSelected ? 'opacity-100 scale-100' : 'opacity-0 scale-75') + '" aria-hidden="true">' +
+                '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>' +
+              '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderPaxPicker() {
+        const container = document.getElementById('pax-options');
+        const current = PAX_OPTIONS.find(function (o) { return o.id === selectedPax; }) || PAX_OPTIONS[0];
+
+        document.getElementById('pax-display-badge').textContent = current.badge;
+        document.getElementById('pax-display-text').textContent = current[currentLang].label;
+
+        container.innerHTML = PAX_OPTIONS.map(function (opt) {
+          const isSelected = opt.id === selectedPax;
+          return (
+            '<button type="button" role="option" aria-selected="' + isSelected + '" onclick="StudioMogli.selectPax(\'' + opt.id + '\')" class="w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-[14px] border text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-turquoise ' + (isSelected ? 'bg-limestone border-turquoise' : 'border-hairline hover:bg-limestone hover:border-turquoise/60') + '">' +
+              '<span class="flex items-center gap-3 min-w-0">' +
+                '<span class="min-w-[48px] text-center px-2 py-1 rounded-lg bg-jungle text-turquoise-soft font-mono text-[10px] font-bold tracking-wider shrink-0">' + opt.badge + '</span>' +
+                '<span class="flex flex-col min-w-0">' +
+                  '<span class="text-sm font-semibold text-jungle leading-tight">' + opt[currentLang].label + '</span>' +
+                  '<span class="text-xs text-jungle/60 mt-0.5">' + opt[currentLang].meta + '</span>' +
+                '</span>' +
+              '</span>' +
+              '<span class="w-5 h-5 rounded-full inline-flex items-center justify-center bg-turquoise text-white shrink-0 transition ' + (isSelected ? 'opacity-100 scale-100' : 'opacity-0 scale-75') + '" aria-hidden="true">' +
+                '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>' +
+              '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderDateDisplay() {
+        const el = document.getElementById('date-display-text');
+        if (selectedDate) {
+          el.textContent = formatLocalizedDate(selectedDate, currentLang);
+          el.classList.remove('text-jungle/60', 'font-medium');
+          el.classList.add('text-jungle', 'font-semibold');
+        } else {
+          el.textContent = CALENDAR_I18N[currentLang].placeholder;
+          el.classList.remove('text-jungle', 'font-semibold');
+          el.classList.add('text-jungle/60', 'font-medium');
+        }
+      }
+
+      function renderCalendar() {
+        const cfg = CALENDAR_I18N[currentLang];
+        document.getElementById('cal-month-label').textContent = cfg.months[calViewMonth] + ' ' + calViewYear;
+
+        const isCurrentMonth = calViewYear === todayLocal.getFullYear() && calViewMonth === todayLocal.getMonth();
+        document.getElementById('cal-prev').disabled = isCurrentMonth;
+
+        document.getElementById('cal-weekdays').innerHTML = cfg.weekdays.map(function (w) {
+          return '<span class="text-center font-mono text-[11px] font-bold uppercase tracking-wider text-turquoise py-1">' + w + '</span>';
+        }).join('');
+
+        const firstDay = new Date(calViewYear, calViewMonth, 1).getDay();
+        const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+        const selectedKey = selectedDate ? formatLocalKey(selectedDate) : null;
+        const todayKey = formatLocalKey(todayLocal);
+
+        let html = '';
+        for (let i = 0; i < firstDay; i++) {
+          html += '<span class="aspect-square"></span>';
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const cellDate = new Date(calViewYear, calViewMonth, day);
+          const cellKey = formatLocalKey(cellDate);
+          const isPast = cellDate < todayLocal;
+          const isToday = cellKey === todayKey;
+          const isSelected = cellKey === selectedKey;
+
+          let cls = 'aspect-square rounded-lg font-mono text-xs font-bold flex items-center justify-center border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-turquoise ';
+          if (isPast) {
+            cls += 'border-transparent text-jungle/25 cursor-not-allowed';
+          } else if (isSelected) {
+            cls += 'bg-jungle text-turquoise-soft border-jungle';
+          } else if (isToday) {
+            cls += 'border-turquoise bg-turquoise-soft/60 text-jungle hover:bg-turquoise hover:text-white';
+          } else {
+            cls += 'border-transparent text-jungle hover:bg-limestone hover:border-turquoise';
+          }
+
+          html +=
+            '<button type="button" class="' + cls + '"' +
+            (isPast ? ' disabled' : ' onclick="StudioMogli.selectCalendarDate(' + calViewYear + ',' + calViewMonth + ',' + day + ')"') +
+            ' aria-pressed="' + isSelected + '">' + day + '</button>';
+        }
+
+        document.getElementById('cal-days').innerHTML = html;
+      }
+
+      function closeAllPickers(restoreFocus) {
+        const previousPicker = activePicker;
+
+        ['route', 'pax', 'date'].forEach(function (name) {
+          const sheet = document.getElementById('sm-' + name + '-sheet');
+          const trigger = document.getElementById('trigger-' + name);
+          if (sheet) sheet.classList.remove('is-open');
+          if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        });
+
+        const backdrop = document.getElementById('sm-overlay-backdrop');
+        if (backdrop) backdrop.classList.remove('is-open');
+
+        document.body.classList.remove('overflow-hidden');
+        activePicker = null;
+
+        if (restoreFocus && previousPicker) {
+          const trigger = document.getElementById('trigger-' + previousPicker);
+          if (trigger) trigger.focus();
+        }
+      }
+
+      function openPicker(name) {
+        if (activePicker === name) {
+          closeAllPickers(true);
+          return;
+        }
+
+        closeAllPickers(false);
+
+        const sheet = document.getElementById('sm-' + name + '-sheet');
+        const trigger = document.getElementById('trigger-' + name);
+        const backdrop = document.getElementById('sm-overlay-backdrop');
+        if (!sheet || !trigger || !backdrop) return;
+
+        if (name === 'date') {
+          if (selectedDate) {
+            calViewYear = selectedDate.getFullYear();
+            calViewMonth = selectedDate.getMonth();
+          } else {
+            calViewYear = todayLocal.getFullYear();
+            calViewMonth = todayLocal.getMonth();
+          }
+          renderCalendar();
+        }
+
+        backdrop.classList.add('is-open');
+        sheet.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('overflow-hidden');
+        activePicker = name;
+
+        window.requestAnimationFrame(function () {
+          const selectedOpt = sheet.querySelector('[aria-selected="true"]') || sheet.querySelector('button:not([disabled])');
+          if (selectedOpt) selectedOpt.focus({ preventScroll: true });
+        });
+      }
+
+      function selectRoute(id) {
+        selectedRoute = id;
+        renderRoutePicker();
+        closeAllPickers(true);
+      }
+
+      function selectPax(id) {
+        selectedPax = id;
+        renderPaxPicker();
+        closeAllPickers(true);
+      }
+
+      function changeCalendarMonth(delta) {
+        const nextDate = new Date(calViewYear, calViewMonth + delta, 1);
+        const minMonth = new Date(todayLocal.getFullYear(), todayLocal.getMonth(), 1);
+        if (nextDate < minMonth) return;
+        calViewYear = nextDate.getFullYear();
+        calViewMonth = nextDate.getMonth();
+        renderCalendar();
+      }
+
+      function selectCalendarDate(y, m, d) {
+        selectedDate = new Date(y, m, d);
+        renderDateDisplay();
+        renderCalendar();
+        closeAllPickers(true);
+      }
+
+      function selectTodayDate() {
+        selectedDate = new Date(todayLocal.getFullYear(), todayLocal.getMonth(), todayLocal.getDate());
+        calViewYear = todayLocal.getFullYear();
+        calViewMonth = todayLocal.getMonth();
+        renderDateDisplay();
+        renderCalendar();
+        closeAllPickers(true);
+      }
+
+      function clearSelectedDate() {
+        selectedDate = null;
+        renderDateDisplay();
+        renderCalendar();
+        closeAllPickers(true);
+      }
+
+      function showFallback(imgEl) {
+        imgEl.style.display = 'none';
+        const fallback = imgEl.parentElement.querySelector('.sm-img-fallback');
+        if (fallback) {
+          fallback.classList.remove('hidden');
+          fallback.classList.add('flex');
+        }
+      }
+
+      function setLanguage(lang, persist) {
+        if (!I18N[lang]) return;
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        if (persist) saveStoredLang(lang);
+
+        const dict = I18N[lang];
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+
+        const esBtn = document.getElementById('btn-lang-es');
+        const enBtn = document.getElementById('btn-lang-en');
+
+        if (lang === 'es') {
+          esBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-full font-mono text-[11px] font-bold tracking-wider transition-colors bg-turquoise text-white';
+          enBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-full font-mono text-[11px] font-bold tracking-wider transition-colors text-white/75 hover:text-white';
+        } else {
+          enBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-full font-mono text-[11px] font-bold tracking-wider transition-colors bg-turquoise text-white';
+          esBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-full font-mono text-[11px] font-bold tracking-wider transition-colors text-white/75 hover:text-white';
+        }
+        esBtn.setAttribute('aria-pressed', String(lang === 'es'));
+        enBtn.setAttribute('aria-pressed', String(lang === 'en'));
+
+        renderRoutePicker();
+        renderPaxPicker();
+        renderDateDisplay();
+        renderCalendar();
+        updateAllWhatsAppLinks(lang);
+      }
+
+      function init() {
+        const yearEl = document.getElementById('year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        const initialLang = getStoredLang() || 'es';
+        setLanguage(initialLang, false);
+
+        const form = document.getElementById('quick-quote-form');
+        if (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            closeAllPickers(false);
+
+            try {
+              const routeObj = ROUTE_OPTIONS.find(function (o) { return o.id === selectedRoute; }) || ROUTE_OPTIONS[0];
+              const paxObj = PAX_OPTIONS.find(function (o) { return o.id === selectedPax; }) || PAX_OPTIONS[0];
+
+              const esDate = selectedDate ? '\n• Fecha: ' + formatLocalizedDate(selectedDate, 'es') : '';
+              const enDate = selectedDate ? '\n• Date: ' + formatLocalizedDate(selectedDate, 'en') : '';
+
+              const esText =
+                '¡Hola Óscar! Quisiera cotizar con OA Transfer & Tours:\n' +
+                '• Servicio / Ruta: ' + routeObj.es.label + '\n' +
+                '• Pasajeros: ' + paxObj.es.label + esDate;
+
+              const enText =
+                'Hi Oscar! I would like a quote with OA Transfer & Tours:\n' +
+                '• Service / Route: ' + routeObj.en.label + '\n' +
+                '• Passengers: ' + paxObj.en.label + enDate;
+
+              window.open(buildWaUrl(formatWhatsAppMessage(enText, esText, currentLang)), '_blank', 'noopener,noreferrer');
+            } catch (_) {
+              const fallback = formatWhatsAppMessage(WA_TEMPLATES.general.en, WA_TEMPLATES.general.es, currentLang);
+              window.open(buildWaUrl(fallback), '_blank', 'noopener,noreferrer');
+            }
+          });
+        }
+
+        const backdrop = document.getElementById('sm-overlay-backdrop');
+        if (backdrop) {
+          backdrop.addEventListener('click', function () {
+            closeAllPickers(true);
+          });
+        }
+
+        document.addEventListener('keydown', function (e) {
+          if (!activePicker) return;
+
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closeAllPickers(true);
+            return;
+          }
+
+          if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && (activePicker === 'route' || activePicker === 'pax')) {
+            const list = document.getElementById(activePicker + '-options');
+            if (!list) return;
+            const opts = Array.from(list.querySelectorAll('[role="option"]'));
+            if (!opts.length) return;
+            e.preventDefault();
+            const idx = opts.indexOf(document.activeElement);
+            const nextIdx = e.key === 'ArrowDown'
+              ? (idx + 1) % opts.length
+              : (idx - 1 + opts.length) % opts.length;
+            opts[nextIdx].focus();
+          }
+        });
+
+        document.querySelectorAll('[data-media-guard]').forEach(function (el) {
+          el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+          el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+
+      return {
+        setLanguage: setLanguage,
+        openPicker: openPicker,
+        closeAllPickers: function () { closeAllPickers(true); },
+        selectRoute: selectRoute,
+        selectPax: selectPax,
+        changeCalendarMonth: changeCalendarMonth,
+        selectCalendarDate: selectCalendarDate,
+        selectTodayDate: selectTodayDate,
+        clearSelectedDate: clearSelectedDate,
+        showFallback: showFallback
+      };
+    })();
+  </script>
+</body>
+</html>
